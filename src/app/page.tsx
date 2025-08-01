@@ -1,103 +1,130 @@
-import Image from "next/image";
+"use client"
+import React from 'react'
+import Header from './component/header/Header'
+import ProductCard from './component/product/ProductCard'
+import { Product } from './context/CartContext'
 
-export default function Home() {
+const products: Product[] = [
+  {
+    id: 1,
+    name: 'iPhone 15 Pro Max',
+    description: 'The most advanced iPhone ever with A17 Pro chip, titanium design, and revolutionary camera system.',
+    price: 1199,
+    originalPrice: 1299,
+    image: '/iPhone-15.png',
+    category: 'Smartphone',
+    rating: 4.8,
+    reviews: 1247,
+    inStock: true,
+    features: ['A17 Pro Chip', 'Titanium Design', '48MP Camera', '5G Ready', 'iOS 17']
+  },
+  {
+    id: 2,
+    name: 'Samsung Galaxy S24 Ultra',
+    description: 'Ultimate Android experience with S Pen, 200MP camera, and AI-powered features.',
+    price: 1299,
+    originalPrice: 1399,
+    image: '',
+    category: 'Smartphone',
+    rating: 4.7,
+    reviews: 892,
+    inStock: true,
+    features: ['S Pen Included', '200MP Camera', 'Snapdragon 8 Gen 3', '5000mAh Battery', 'Android 14']
+  },
+  {
+    id: 3,
+    name: 'Google Pixel 8 Pro',
+    description: 'Pure Android with exceptional camera capabilities and AI-powered features.',
+    price: 999,
+    image: '',
+    category: 'Smartphone',
+    rating: 4.6,
+    reviews: 634,
+    inStock: true,
+    features: ['Google Tensor G3', '50MP Camera', 'Magic Eraser', 'Android 14', 'Wireless Charging']
+  },
+  {
+    id: 4,
+    name: 'OnePlus 12',
+    description: 'Fast and smooth performance with Hasselblad camera system and rapid charging.',
+    price: 899,
+    originalPrice: 999,
+    image: '/.svg',
+    category: 'Smartphone',
+    rating: 4.5,
+    reviews: 456,
+    inStock: false,
+    features: ['Snapdragon 8 Gen 3', 'Hasselblad Camera', '100W Charging', 'OxygenOS', '5G Ready']
+  },
+  {
+    id: 5,
+    name: 'Xiaomi 14 Ultra',
+    description: 'Professional photography with Leica optics and advanced imaging capabilities.',
+    price: 1099,
+    image: '/.svg',
+    category: 'Smartphone',
+    rating: 4.4,
+    reviews: 321,
+    inStock: true,
+    features: ['Leica Optics', 'Snapdragon 8 Gen 3', '5000mAh Battery', 'MIUI 15', '5G Ready']
+  }
+]
+
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      {/* <Header /> */}
+      <main className="min-h-screen bg-gray-50">
+        {/* Hero Section */}
+        <section className="relative bg-cover bg-center bg-no-repeat text-white py-24 px-4 text-center" style={{ backgroundImage: 'url(/bg.png)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+          {/* Overlay for better text readability */}
+          <div className="absolute inset-0 bg-opacity-50"></div>
+          
+          {/* Content */}
+          <div className="relative z-10 max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">Welcome to SR Mobile</h1>
+            <p className="text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+              Your one-stop shop for the latest smartphones at unbeatable prices! 
+              Discover premium devices with cutting-edge technology.
+            </p>
+            <button className="bg-white text-blue-600 font-semibold px-8 py-3 rounded-lg shadow-lg hover:bg-blue-50 transition-all duration-300 transform hover:scale-105">
+              Shop Now
+            </button>
+          </div>
+        </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+        {/* Product Listing Section */}
+        <section className="max-w-7xl mx-auto py-12 px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Featured Smartphones</h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              Discover our curated collection of premium smartphones with the latest technology and features.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
+            {products.map(product => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+
+          {/* Call to Action */}
+          <div className="text-center mt-16">
+            <h3 className="text-2xl font-bold mb-4 text-gray-900">Need Help Choosing?</h3>
+            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+              Our expert team is here to help you find the perfect smartphone that matches your needs and budget.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                Contact Support
+              </button>
+              <button className="bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                Compare Phones
+              </button>
+            </div>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+    </>
+  )
 }
